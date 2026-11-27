@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Итоги анкеты — существенные темы</title>
+<style>
+  :root{
+    --bg:#f3f6fa; --card:#fff; --ink:#1b2430; --muted:#5d6b7c; --line:#e1e7ef;
+    --brand:#0a4ea2; --brand-2:#0b6bd6; --brand-soft:#e7f0fb;
+    --s1:#d64545; --s2:#ee9a4d; --s3:#c9ced6; --s4:#6aa5e6; --s5:#0a4ea2;
+    --good:#1e8e3e; --bad:#c62828;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+  .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+  h1{font-size:24px;margin:0;line-height:1.25}
+  .sub{color:var(--muted);margin:4px 0 0}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
+  #flt{max-width:100%;min-width:0;width:340px;text-overflow:ellipsis}
+  select,.btn{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .btn{cursor:pointer;text-decoration:none;font-weight:600}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn:hover{border-color:var(--brand-2)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .kpi .l{color:var(--muted);font-size:13px}
+  .kpi .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px}
+  .kpi .h{color:var(--muted);font-size:12px;margin-top:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px;min-width:0}
+  .grid2 .card{margin-top:0}
+  .card h2{font-size:16px;margin:0 0 2px}
+  .card .note{color:var(--muted);font-size:13px;margin:0 0 12px}
+  ol.rank{margin:0;padding:0;list-style:none;counter-reset:r}
+  ol.rank li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);counter-increment:r}
+  ol.rank li:first-child{border-top:0}
+  ol.rank li::before{content:counter(r);font-weight:700;color:var(--muted);text-align:center}
+  .rank .ttl{min-width:0}
+  .rank .sec{display:block;color:var(--muted);font-size:12px}
+  .rank .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rank .val b{font-size:16px}
+  .rank .val small{display:block;color:var(--muted)}
+  .top .val b{color:var(--good)} .low .val b{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{font-size:12px;color:var(--muted);font-weight:600;border-top:0;white-space:nowrap}
+  th.s{cursor:pointer;user-select:none} th.s:hover{color:var(--brand)}
+  th.s.on{color:var(--brand)} th.s.on::after{content:" ▾"} th.s.on.asc::after{content:" ▴"}
+  td.n,th.n{text-align:right}
+  tr.sec td{background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:13px}
+  .stack{display:flex;height:14px;border-radius:4px;overflow:hidden;min-width:140px;background:var(--line)}
+  .stack i{display:block;height:100%}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .dbar{height:8px;background:var(--brand-soft);border-radius:4px;overflow:hidden;min-width:80px}
+  .dbar i{display:block;height:100%;background:var(--brand-2)}
+  .scroll{overflow-x:auto}
+  .empty{color:var(--muted);padding:12px 0}
+  .badge{display:inline-block;font-size:12px;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+  .status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#e6f4ea;border:1px solid #b7dfc2;border-radius:14px;padding:12px 16px;margin-bottom:16px}
+  .status .dot{width:10px;height:10px;border-radius:50%;background:var(--good);flex-shrink:0}
+  .status .stxt{flex:1;min-width:200px}
+  .status.closed{background:#fdecec;border-color:#f3c1c1}
+  .status.closed .dot{background:var(--bad)}
+  #deptText{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;resize:vertical}
+  .login{min-height:100vh;display:grid;place-items:center;padding:16px}
+  .login form{width:100%;max-width:360px;margin:0;display:grid;gap:10px}
+  .login input{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+  .login .note{margin:0}
+  .lerr{color:var(--bad);margin:0;min-height:1.5em;font-size:14px}
+  [hidden]{display:none!important}
+  @media (max-width:860px){.grid2{grid-template-columns:1fr}}
+  @media print{.tools{display:none}body{background:#fff}.card,.kpi{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="login" id="login" hidden>
+  <form class="card" id="lform">
+    <h2>Итоги анкеты</h2>
+    <p class="note">Введите пароль администратора</p>
+    <input type="password" id="pwd" autocomplete="current-password" aria-label="Пароль" required>
+    <button class="btn primary" type="submit">Войти</button>
+    <p class="lerr" id="lerr"></p>
+  </form>
+</div>
+<div class="wrap" id="main" hidden>
+  <div class="head">
+    <div>
+      <h1>Итоги анкеты о существенных темах <span id="yr"></span><span class="badge" id="fbadge" hidden></span></h1>
+      <p class="sub">Интегрированный годовой отчет АО «Казахтелеком» · <span id="upd"></span></p>
+    </div>
+    <div class="tools">
+      <select id="flt" aria-label="Подразделение"><option value="">Все подразделения</option></select>
+      <button class="btn" id="refresh">Обновить</button>
+      <button class="btn" onclick="print()">Печать</button>
+      <a class="btn primary" href="/api/export.csv">Выгрузить в Excel (CSV)</a>
+      <button class="btn" id="logout">Выйти</button>
+    </div>
+  </div>
+
+  <div class="status" id="status">
+    <span class="dot"></span>
+    <span class="stxt" id="stxt"></span>
+    <button class="btn" id="toggle"></button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">Тем в анкете</div><div class="v" id="k-topics">—</div><div class="h" id="k-topics-h"></div></div>
+    <div class="kpi"><div class="l">Приняли участие</div><div class="v" id="k-part">—</div><div class="h" id="k-part-h">работников</div></div>
+    <div class="kpi"><div class="l">Подразделений</div><div class="v" id="k-dept">—</div><div class="h" id="k-dept-h"></div></div>
+    <div class="kpi"><div class="l">Средний балл по всем темам</div><div class="v" id="k-avg">—</div><div class="h">по шкале 1–5</div></div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card top">
+      <h2>Наиболее значимые темы</h2>
+      <p class="note">Больше всего оценок «5» (при равенстве — выше средний балл)</p>
+      <ol class="rank" id="top"></ol>
+    </div>
+    <div class="card low">
+      <h2>Наименее значимые темы</h2>
+      <p class="note">Самый низкий средний балл (при равенстве — меньше оценок «5»)</p>
+      <ol class="rank" id="low"></ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Все темы</h2>
+    <p class="note">Нажмите на заголовок столбца, чтобы отсортировать</p>
+    <div class="legend">
+      <span><i style="background:var(--s1)"></i>1</span><span><i style="background:var(--s2)"></i>2</span>
+      <span><i style="background:var(--s3)"></i>3</span><span><i style="background:var(--s4)"></i>4</span>
+      <span><i style="background:var(--s5)"></i>5</span>
+    </div>
+    <div class="scroll"><table id="tbl">
+      <thead><tr>
+        <th class="s n" data-k="id">№</th><th class="s" data-k="title">Тема</th>
+        <th>Распределение оценок</th>
+        <th class="s n" data-k="fives">«5»</th><th class="s n" data-k="fives_share">Доля «5»</th>
+        <th class="s n" data-k="ones">«1»</th><th class="s n" data-k="average">Ср. балл</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Участие по подразделениям</h2>
+    <p class="note">Сколько работников каждого подразделения заполнили анкету</p>
+    <div class="scroll"><table id="dtbl">
+      <thead><tr><th>Подразделение</th><th class="n">Работников</th><th class="n">Доля</th><th style="width:40%"></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <div class="card" id="deptEdit" hidden>
+    <h2>Список подразделений в анкете</h2>
+    <p class="note">По одному на строку. Изменения сразу появятся в анкете. Уже полученные ответы не меняются.</p>
+    <textarea id="deptText" rows="10" aria-label="Список подразделений"></textarea>
+    <div class="tools" style="margin-top:10px">
+      <button class="btn primary" id="deptSave">Сохранить список</button>
+      <span id="deptMsg" class="note" style="margin:0"></span>
+    </div>
+  </div>
+
+  <div class="card" id="resetCard" hidden>
+    <h2>Удалить все ответы</h2>
+    <p class="note">Например, чтобы убрать пробные ответы перед рассылкой. Сначала выгрузите CSV — восстановить ответы будет нельзя.</p>
+    <button class="btn" id="reset" style="color:var(--bad);border-color:#f3c1c1">Удалить все ответы…</button>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => String(n).replace(".", ",");
+const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100;
+  return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
+let DATA = null, sortKey = "id", sortAsc = true;
+
+const byTop = (a, b) => b.fives - a.fives || b.average - a.average || a.id - b.id;
+const byLow = (a, b) => a.average - b.average || a.fives - b.fives || a.id - b.id;
+
+function rankList(el, list, kind) {
+  if (!list.length) { el.innerHTML = '<li class="empty" style="display:block">Пока нет ответов</li>'; return; }
+  el.innerHTML = list.map(t => `<li><span class="ttl">${esc(t.title)}<span class="sec">${esc(t.section)}</span></span>
+    <span class="val">${kind === "top"
+      ? `<b>${t.fives}</b> ${plural(t.fives,"оценка","оценки","оценок")} «5»<small>${fmt(t.fives_share)}% · ср. ${fmt(t.average)}</small>`
+      : `<b>${fmt(t.average)}</b> ср. балл<small>«5»: ${t.fives} · «1»: ${t.ones}</small>`}</span></li>`).join("");
+}
+
+function renderTable() {
+  const rows = [...DATA.topics];
+  const grouped = sortKey === "id" && sortAsc;
+  rows.sort((a, b) => {
+    const x = a[sortKey], y = b[sortKey];
+    const r = typeof x === "string" ? x.localeCompare(y, "ru") : x - y;
+    return (sortAsc ? r : -r) || a.id - b.id;
+  });
+  let sec = null, html = "";
+  rows.forEach(t => {
+    if (grouped && t.section !== sec) { sec = t.section; html += `<tr class="sec"><td colspan="7">${esc(sec)}</td></tr>`; }
+    const stack = t.votes ? t.distribution.map((c, i) => c ? `<i style="width:${c/t.votes*100}%;background:var(--s${i+1})" title="«${i+1}»: ${c}"></i>` : "").join("") : "";
+    html += `<tr><td class="n">${t.id}</td><td>${esc(t.title)}</td><td><div class="stack">${stack}</div></td>
+      <td class="n">${t.fives}</td><td class="n">${fmt(t.fives_share)}%</td><td class="n">${t.ones}</td><td class="n"><b>${t.votes ? fmt(t.average) : "—"}</b></td></tr>`;
+  });
+  $("#tbl tbody").innerHTML = html;
+  document.querySelectorAll("#tbl th.s").forEach(th => {
+    th.classList.toggle("on", th.dataset.k === sortKey);
+    th.classList.toggle("asc", th.dataset.k === sortKey && sortAsc);
+  });
+}
+
+function render(d) {
+  DATA = d;
+  $("#yr").textContent = d.year;
+  $("#upd").textContent = d.last_response ? "последний ответ: " + d.last_response : "ответов пока нет";
+  $("#fbadge").hidden = !d.filter; $("#fbadge").textContent = d.filter;
+  $("#status").classList.toggle("closed", d.closed);
+  $("#stxt").innerHTML = d.closed
+    ? `<b>Опрос завершён</b>${d.closed_at ? " " + esc(d.closed_at) : ""} — новые ответы не принимаются`
+    : "<b>Опрос открыт</b> — работники могут заполнять анкету";
+  $("#toggle").textContent = d.closed ? "Открыть анкету снова" : "Закрыть анкету";
+  $("#toggle").dataset.closed = d.closed ? "1" : "";
+  $("#deptEdit").hidden = $("#resetCard").hidden = !d.can_edit_departments;
+  if (d.can_edit_departments && document.activeElement !== $("#deptText")) $("#deptText").value = d.departments.join("\n");
+
+  const flt = $("#flt"), cur = d.filter;
+  const names = [...new Set([...d.departments, ...d.by_department.map(x => x.department)])];
+  flt.innerHTML = '<option value="">Все подразделения</option>' + names.map(n => `<option${n === cur ? " selected" : ""}>${esc(n)}</option>`).join("");
+
+  const secs = {}; d.topics.forEach(t => secs[t.section] = (secs[t.section] || 0) + 1);
+  $("#k-topics").textContent = d.topics_count;
+  $("#k-topics-h").textContent = Object.entries(secs).map(([s, n]) => `${s.replace(/ аспект$/, "").replace("Управление и экономический", "Экономический")}: ${n}`).join(" · ");
+  $("#k-part").textContent = d.participants;
+  $("#k-part-h").textContent = d.filter ? `в подразделении · всего ${d.total_participants}` : plural(d.participants, "работник", "работника", "работников");
+  $("#k-dept").textContent = d.by_department.length;
+  $("#k-dept-h").textContent = `приняли участие из ${d.departments.length} в списке`;
+  const voted = d.topics.filter(t => t.votes);
+  $("#k-avg").textContent = voted.length ? fmt((voted.reduce((s, t) => s + t.average, 0) / voted.length).toFixed(2)) : "—";
+
+  rankList($("#top"), voted.slice().sort(byTop).slice(0, 5), "top");
+  rankList($("#low"), voted.slice().sort(byLow).slice(0, 5), "low");
+  renderTable();
+
+  const tot = d.total_participants;
+  $("#dtbl tbody").innerHTML = d.by_department.length ? d.by_department.map(x => `<tr${x.department === cur ? ' style="background:var(--brand-soft)"' : ""}>
+      <td>${esc(x.department)}</td><td class="n"><b>${x.count}</b></td><td class="n">${fmt((x.count / tot * 100).toFixed(1))}%</td>
+      <td><div class="dbar"><i style="width:${x.count / d.by_department[0].count * 100}%"></i></div></td></tr>`).join("")
+    + `<tr><td><b>Итого</b></td><td class="n"><b>${tot}</b></td><td class="n">100%</td><td></td></tr>`
+    : '<tr><td colspan="4" class="empty">Пока нет ответов</td></tr>';
+}
+
+function load() {
+  const q = $("#flt").value;
+  fetch("/api/results" + (q ? "?department=" + encodeURIComponent(q) : "")).then(r => {
+    if (r.status === 401) { $("#main").hidden = true; $("#login").hidden = false; $("#pwd").focus(); return; }
+    return r.json().then(d => { $("#login").hidden = true; $("#main").hidden = false; render(d); });
+  });
+}
+$("#lform").onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch("/api/login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({password: $("#pwd").value})});
+  if (r.ok) { $("#pwd").value = ""; $("#lerr").textContent = ""; load(); }
+  else $("#lerr").textContent = "Неверный пароль";
+};
+$("#toggle").onclick = async () => {
+  const close = !$("#toggle").dataset.closed;
+  if (!confirm(close ? "Закрыть анкету? Работники больше не смогут отправлять ответы. Результаты сохранятся."
+                     : "Снова открыть анкету для ответов?")) return;
+  await fetch("/api/admin/status", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({closed: close})});
+  load();
+};
+$("#deptSave").onclick = async () => {
+  const list = $("#deptText").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const r = await fetch("/api/admin/departments", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({departments: list})});
+  const j = await r.json().catch(() => ({}));
+  $("#deptMsg").textContent = r.ok ? `Сохранено: ${j.departments.length}` : (j.error || "Ошибка сохранения");
+  if (r.ok) load();
+};
+$("#reset").onclick = async () => {
+  const n = DATA ? DATA.total_participants : 0;
+  const c = prompt(`Будут безвозвратно удалены все ответы (${n}). Список подразделений и настройки останутся.\n\nЧтобы подтвердить, введите слово УДАЛИТЬ`);
+  if (c === null) return;
+  const r = await fetch("/api/admin/reset", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({confirm: c.trim().toUpperCase()})});
+  const j = await r.json().catch(() => ({}));
+  alert(r.ok ? `Удалено ответов: ${j.deleted}` : (j.error || "Ошибка"));
+  load();
+};
+$("#logout").onclick = async () => { await fetch("/api/admin/logout", {method: "POST"}); load(); };
+$("#flt").onchange = load;
+$("#refresh").onclick = load;
+document.querySelectorAll("#tbl th.s").forEach(th => th.onclick = () => {
+  const k = th.dataset.k;
+  if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = k === "id" || k === "title"; }
+  renderTable();
+});
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета существенных тем — АО «Казахтелеком»</title>
+<style>
+  :root{
+    --bg:#f3f6fa; --card:#fff; --ink:#1b2430; --muted:#5d6b7c; --line:#e1e7ef;
+    --brand:#0a4ea2; --brand-2:#0b6bd6; --brand-soft:#e7f0fb; --err:#c62828; --err-soft:#fdecec; --ok:#1e8e3e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 120px}
+  header.top{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;padding:36px 0 64px}
+  header.top .wrap{padding-bottom:0}
+  .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 8px}
+  h1{font-size:clamp(22px,3.4vw,30px);line-height:1.25;margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .intro{margin-top:-40px}
+  .intro p{margin:0 0 10px;color:var(--muted)}
+  .intro p:last-child{margin:0}
+  .scale-hint{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:14px}
+  .scale-hint span{background:var(--brand-soft);color:var(--brand);padding:4px 10px;border-radius:999px}
+  label.field{display:block;font-weight:600;margin-bottom:8px}
+  select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  select:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+  h2.section{font-size:18px;margin:32px 0 0;padding:0 4px;color:var(--brand)}
+  .topic{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line)}
+  .topic:first-child{border-top:0;padding-top:0}
+  .topic:last-child{padding-bottom:0}
+  .topic .t{flex:1;min-width:0}
+  .topic .num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+  .topic.missing .t{color:var(--err)}
+  .topic.missing .scale{box-shadow:0 0 0 2px var(--err);border-radius:10px}
+  .scale{display:flex;gap:6px;flex-shrink:0}
+  .scale input{position:absolute;opacity:0;pointer-events:none}
+  .scale label{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;color:var(--muted);background:#fff;transition:.12s;user-select:none}
+  .scale label:hover{border-color:var(--brand-2);color:var(--brand)}
+  .scale input:focus-visible + label{outline:2px solid var(--brand-2);outline-offset:2px}
+  .scale input:checked + label{background:var(--brand);border-color:var(--brand);color:#fff}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);z-index:5}
+  .bar .wrap{padding:12px 16px;display:flex;align-items:center;gap:16px}
+  .progress{flex:1;min-width:0}
+  .progress .lbl{font-size:13px;color:var(--muted);margin-bottom:4px}
+  .track{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--brand-2);transition:width .2s}
+  button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;background:var(--brand);color:#fff;cursor:pointer;white-space:nowrap}
+  button:hover{background:var(--brand-2)}
+  button:disabled{opacity:.6;cursor:default}
+  .msg{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--err-soft);color:var(--err);display:none}
+  .done{text-align:center;padding:48px 24px}
+  .done .check{width:64px;height:64px;border-radius:50%;background:#e6f4ea;color:var(--ok);display:grid;place-items:center;margin:0 auto 16px;font-size:32px}
+  .done h2{margin:0 0 8px}
+  .done p{color:var(--muted);margin:0}
+  .link{background:none;color:var(--brand);padding:0;margin-top:16px;font-weight:500;text-decoration:underline}
+  .link:hover{background:none;color:var(--brand-2)}
+  @media (max-width:640px){
+    .topic{flex-direction:column;align-items:stretch;gap:10px}
+    .scale label{flex:1;width:auto}
+    .card{padding:18px}
+    .bar .wrap{gap:12px}
+    button{padding:12px 16px}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="kicker">АО «Казахтелеком» · Интегрированный годовой отчет <span class="yr"></span></p>
+  <h1>Анкета о существенных темах для раскрытия в Интегрированном годовом отчете за <span class="yr"></span> год</h1>
+</div></header>
+
+<main class="wrap" id="app">
+  <div class="card intro">
+    <p>Настоящий опрос проводится для построения Матрицы существенных тем интегрированного годового отчета АО «Казахтелеком» за <span class="yr"></span> год.</p>
+    <p>Анкета состоит из <b id="cnt">29</b> существенных тем устойчивого развития. Просим Вас оценить по пятибалльной шкале, насколько Вам важно раскрытие нижеследующих тем в интегрированном годовом отчете АО «Казахтелеком» и что, по Вашему мнению, является важным при принятии Ваших решений, связанных с деятельностью компании.</p>
+    <p>Прохождение опроса займет не более 5 минут Вашего времени. Ваше мнение важно для нас. Спасибо!</p>
+    <div class="scale-hint"><span>1 — низкая значимость</span><span>5 — высокая значимость</span></div>
+  </div>
+
+  <form id="form" novalidate>
+    <div class="card" id="dept-card">
+      <label class="field" for="dept">Ваше подразделение</label>
+      <select id="dept" required><option value="">— выберите —</option></select>
+    </div>
+    <div id="topics"></div>
+    <div class="msg" id="msg" role="alert"></div>
+  </form>
+</main>
+
+<div class="bar" id="bar"><div class="wrap">
+  <div class="progress"><div class="lbl" id="plbl">Отвечено 0 из 29</div><div class="track"><div class="fill" id="pfill"></div></div></div>
+  <button type="submit" form="form" id="send">Отправить</button>
+</div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let TOPICS = [];
+const DONE_KEY = "anketa_done_";
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function showDone(again){
+  $("#bar").remove();
+  $("#app").innerHTML = `<div class="card intro done">
+    <div class="check">✓</div>
+    <h2>Спасибо! Ваши ответы приняты.</h2>
+    <p>${again ? "Вы уже проходили эту анкету с этого устройства." : "Ваше мнение будет учтено при построении Матрицы существенных тем."}</p>
+    ${again ? '<button class="link" id="again">Заполнить ещё раз (за другого работника)</button>' : ""}
+  </div>`;
+  const a = $("#again");
+  if (a) a.onclick = () => { try{localStorage.removeItem(DONE_KEY+YEAR)}catch(e){} location.reload(); };
+}
+
+function progress(){
+  const n = TOPICS.filter(t => document.querySelector(`input[name="t${t.id}"]:checked`)).length;
+  $("#plbl").textContent = `Отвечено ${n} из ${TOPICS.length}`;
+  $("#pfill").style.width = (n / TOPICS.length * 100) + "%";
+}
+
+let YEAR = "";
+fetch("/api/config").then(r => r.json()).then(cfg => {
+  YEAR = cfg.year;
+  document.querySelectorAll(".yr").forEach(e => e.textContent = cfg.year);
+  if (cfg.closed) {
+    $("#bar").remove();
+    $("#app").innerHTML = `<div class="card intro done"><div class="check" style="background:var(--brand-soft);color:var(--brand)">i</div>
+      <h2>Опрос завершён</h2><p>Приём ответов закрыт. Спасибо всем, кто принял участие!</p></div>`;
+    return;
+  }
+  try { if (localStorage.getItem(DONE_KEY + cfg.year)) return showDone(true); } catch(e) {}
+  TOPICS = cfg.topics;
+  $("#cnt").textContent = TOPICS.length;
+  $("#dept").insertAdjacentHTML("beforeend", cfg.departments.map(d => `<option>${esc(d)}</option>`).join(""));
+
+  let html = "", sec = null;
+  TOPICS.forEach(t => {
+    if (t.section !== sec) {
+      if (sec !== null) html += "</div>";
+      sec = t.section;
+      html += `<h2 class="section">${esc(sec)}</h2><div class="card">`;
+    }
+    html += `<div class="topic" id="row${t.id}">
+      <div class="t"><span class="num">${t.id}.</span>${esc(t.title)}</div>
+      <div class="scale" role="radiogroup" aria-label="${esc(t.title)}">
+        ${[1,2,3,4,5].map(v => `<input type="radio" id="t${t.id}_${v}" name="t${t.id}" value="${v}"><label for="t${t.id}_${v}">${v}</label>`).join("")}
+      </div></div>`;
+  });
+  $("#topics").innerHTML = html + "</div>";
+  progress();
+}).catch(() => { $("#app").innerHTML = '<div class="card intro">Не удалось загрузить анкету. Обновите страницу.</div>'; });
+
+$("#form").addEventListener("change", e => {
+  if (e.target.type === "radio") { e.target.closest(".topic").classList.remove("missing"); progress(); }
+  if (e.target.id === "dept") $("#dept-card").style.boxShadow = "";
+});
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("#msg"); msg.style.display = "none";
+  const dept = $("#dept").value;
+  const answers = {}, missing = [];
+  TOPICS.forEach(t => {
+    const c = document.querySelector(`input[name="t${t.id}"]:checked`);
+    if (c) answers[t.id] = +c.value; else missing.push(t.id);
+  });
+  document.querySelectorAll(".topic").forEach(r => r.classList.remove("missing"));
+  missing.forEach(id => $("#row"+id).classList.add("missing"));
+  if (!dept) {
+    $("#dept-card").style.boxShadow = "0 0 0 2px var(--err)";
+    $("#dept").scrollIntoView({behavior:"smooth", block:"center"});
+    msg.textContent = "Выберите ваше подразделение."; msg.style.display = "block"; return;
+  }
+  if (missing.length) {
+    $("#row"+missing[0]).scrollIntoView({behavior:"smooth", block:"center"});
+    msg.textContent = `Пожалуйста, оцените все темы. Не заполнено: ${missing.length} (№ ${missing.join(", ")}).`;
+    msg.style.display = "block"; return;
+  }
+  const btn = $("#send"); btn.disabled = true; btn.textContent = "Отправка…";
+  try {
+    const r = await fetch("/api/submit", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({department: dept, answers})});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Ошибка");
+    try { localStorage.setItem(DONE_KEY + YEAR, "1"); } catch(e) {}
+    window.scrollTo(0,0); showDone(false);
+  } catch(err) {
+    msg.textContent = "Не удалось отправить: " + err.message + ". Попробуйте ещё раз.";
+    msg.style.display = "block"; btn.disabled = false; btn.textContent = "Отправить";
+  }
+});
+</script>
+</body>
+</html>
